@@ -7,18 +7,14 @@ use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    /**
-     * Tampilkan semua buku dengan relasi author dan genre.
-     */
+    // GET /api/genres
     public function index()
     {
         $books = Book::with(['author', 'genre'])->get();
         return response()->json($books);
     }
 
-    /**
-     * Tampilkan detail buku berdasarkan ID.
-     */
+    // GET /api/genres/{id}
     public function show($id)
     {
         $book = Book::with(['author', 'genre'])->find($id);
@@ -30,9 +26,7 @@ class BookController extends Controller
         return response()->json($book);
     }
 
-    /**
-     * Tambahkan buku baru.
-     */
+    // POST /api/genres
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -53,9 +47,7 @@ class BookController extends Controller
         ], 201);
     }
 
-    /**
-     * Update data buku berdasarkan ID.
-     */
+    // PUT /api/genres/{id}
     public function update(Request $request, $id)
     {
         $book = Book::find($id);
@@ -82,9 +74,7 @@ class BookController extends Controller
         ]);
     }
 
-    /**
-     * Hapus buku berdasarkan ID.
-     */
+    // DELETE /api/genres/{id}
     public function destroy($id)
     {
         $book = Book::find($id);

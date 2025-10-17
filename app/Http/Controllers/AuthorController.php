@@ -7,18 +7,14 @@ use Illuminate\Http\Request;
 
 class AuthorController extends Controller
 {
-    /**
-     * Tampilkan semua author beserta buku mereka.
-     */
+    // GET /api/authors
     public function index()
     {
         $authors = Author::with('books')->get();
         return response()->json($authors);
     }
 
-    /**
-     * Tampilkan detail author berdasarkan ID.
-     */
+    // GET /api/authors/{id}
     public function show($id)
     {
         $author = Author::with('books')->find($id);
@@ -30,14 +26,12 @@ class AuthorController extends Controller
         return response()->json($author);
     }
 
-    /**
-     * Tambahkan author baru.
-     */
+    // post /api/authors
     public function store(Request $request)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'photo' => 'nullable|url', // bisa berupa URL
+            'photo' => 'nullable|url',
             'bio' => 'nullable|string',
         ]);
 
@@ -49,9 +43,7 @@ class AuthorController extends Controller
         ], 201);
     }
 
-    /**
-     * Update data author berdasarkan ID.
-     */
+    // PUT /api/authors/{id}
     public function update(Request $request, $id)
     {
         $author = Author::find($id);
@@ -74,9 +66,7 @@ class AuthorController extends Controller
         ]);
     }
 
-    /**
-     * Hapus data author berdasarkan ID.
-     */
+    // DELETE /api/authors/{id}
     public function destroy($id)
     {
         $author = Author::find($id);
